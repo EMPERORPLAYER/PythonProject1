@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<style>
+        /* Загальні стилі для всього сайту */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f1319; /* Темний фон як на скріншоті */
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Навігаційна панель (Header) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background-color: #0f1319;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #5d5fef; /* Фіолетовий квадрат логотипу */
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #8a94a6; /* Сіруватий колір для неактивних посилань */
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #ffffff; /* Білий колір при наведенні */
+        }
+
+        .btn-header-reg {
+            background-color: #5d5fef;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-header-reg:hover {
+            background-color: #4b4dd1;
+        }
+
+        /* Контент головної сторінки */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-card {
+            background-color: #161c24; /* Світліший темний блок */
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-card h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .welcome-card p {
+            color: #8a94a6;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: #5d5fef;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #4b4dd1;
+        }
+
+        /* Адаптивність для мобільних пристроїв */
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"></div>
+            <span class="logo-text">MyBrand</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/" class="active">Головна</a></li>
+                <li><a href="#">Про нас</a></li>
+                <li><a href="#">Послуги</a></li>
+                <li><a href="#">Контакти</a></li>
+            </ul>
+        </nav>
+        <a href="/register" class="btn-header-reg">Реєстрація</a>
+    </header>
+
+    <main>
+        <div class="welcome-card">
+            <h1>Вітаємо на MyBrand!</h1>
+            <p>Це головна сторінка вашого нового сайту на Python. Тут ви можете розмістити інформацію про свій продукт, останні новини або корисні послуги для клієнтів.</p>
+
+            <a href="/register" class="btn-cta">Приєднатися зараз</a>
+        </div>
+    </main>
+
+</body>
+</body>
+</html>

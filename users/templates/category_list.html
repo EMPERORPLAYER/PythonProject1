@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Категорії</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 min-h-screen flex flex-col text-white">
+
+    <nav class="bg-gray-800 border-b border-gray-700 shadow-lg w-full sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="{% url 'home' %}" class="text-xl font-bold tracking-wider bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent hover:opacity-90 transition">
+                        MyBrand
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="{% url 'home' %}" class="px-3 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white shadow-md shadow-indigo-600/20">Головна (Категорії)</a>
+                    <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">Про нас</a>
+                    <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">Послуги</a>
+                    <a href="#" class="px-3 py-2 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-700 transition">Контакти</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="{% url 'users:login' %}" class="text-sm font-medium text-gray-300 hover:text-white transition">Увійти</a>
+                    <a href="{% url 'users:register' %}" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition">Реєстрація</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-white">Доступні категорії</h1>
+                <p class="mt-2 text-sm text-gray-400">Оберіть потрібний розділ для перегляду матеріалів</p>
+            </div>
+            <a href="{% url 'users:category_create' %}" class="inline-flex items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-600/20 transition transform hover:-translate-y-0.5 cursor-pointer">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Додати категорію
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for category in categories %}
+                <div class="bg-gray-800 border border-gray-700/50 rounded-2xl p-6 shadow-xl hover:border-indigo-500/50 transition group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-600/10 flex items-center justify-center text-indigo-400 mb-4 group-hover:bg-indigo-600 group-hover:text-white transition duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition mb-2">{{ category.name }}</h3>
+                        <p class="text-xs font-mono text-gray-500">slug: {{ category.slug }}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-gray-700/50 flex justify-between items-center">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-900 text-gray-400 border border-gray-700">
+                            Постів: {{ category.count }}
+                        </span>
+                        <span class="text-sm font-semibold text-indigo-400 group-hover:translate-x-1 transition flex items-center">
+                            Переглянути <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-span-full text-center py-12 bg-gray-800 rounded-2xl border border-dashed border-gray-700">
+                    <p class="text-gray-400">Список категорій поки порожній.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
